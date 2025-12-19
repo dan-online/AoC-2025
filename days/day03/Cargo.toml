@@ -1,0 +1,10 @@
+[package]
+name = "day03"
+edition = "2024"
+
+version.workspace = true
+
+[dependencies]
+aoc2025 = { version = "0.1.0", path = "../.." }
+itertools = "0.14.0"
+# serde = { workspace = true }
