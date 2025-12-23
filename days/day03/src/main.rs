@@ -1,5 +1,4 @@
 use aoc2025::AdventOfCode;
-use itertools::Itertools;
 
 const DAY: AdventOfCode = AdventOfCode::new(3, 2025);
 
@@ -36,20 +35,20 @@ impl Bank {
         largest
     }
 
-    fn _largest_n(&self, n: u32) -> u64 {
-        let mut largest = 0;
+    // fn _largest_n(&self, n: u32) -> u64 {
+    //     let mut largest = 0;
 
-        for combination in self.batteries.iter().combinations(n as usize) {
-            let sum =
-                Bank::slice_to_num(&combination.iter().map(|b| (*b).clone()).collect::<Vec<_>>());
+    //     for combination in self.batteries.iter().combinations(n as usize) {
+    //         let sum =
+    //             Bank::slice_to_num(&combination.iter().map(|b| (*b).clone()).collect::<Vec<_>>());
 
-            if sum > largest {
-                largest = sum;
-            }
-        }
+    //         if sum > largest {
+    //             largest = sum;
+    //         }
+    //     }
 
-        largest
-    }
+    //     largest
+    // }
 
     fn largest_n(&self, n: u32) -> u64 {
         if n == 0 {
