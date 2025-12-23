@@ -15,7 +15,7 @@ fn decode(input: &str) -> &str {
 }
 
 fn main() {
-    // let input = include_str!("../../../inputs/real/day01/part1.txt");
+    // let input = include_str!("../../../inputs/real/day00/part1.txt");
     let input = "";
 
     DAY.run(1, input, decode, part_1);
@@ -26,21 +26,21 @@ fn main() {
 mod tests {
     use super::*;
 
-    // const PART1_INPUT: &str = include_str!("../../../inputs/test/day02/part1.txt");
+    // const PART1_INPUT: &str = include_str!("../../../inputs/test/day00/part1.txt");
     const PART1_INPUT: &str = "";
-    // const PART2_INPUT: &str = include_str!("../../../inputs/test/day02/part2.txt");
+    // const PART2_INPUT: &str = include_str!("../../../inputs/test/day00/part2.txt");
     const PART2_INPUT: &str = "";
 
     #[test]
-    fn day01_part_1() {
-        let result = part_1(PART1_INPUT);
+    fn test_part_1() {
+        let result = DAY.run(1, PART1_INPUT, decode, part_1);
 
         assert_eq!(result, 0);
     }
 
     #[test]
-    fn day01_part_2() {
-        let result = part_2(PART2_INPUT);
+    fn test_part_2() {
+        let result = DAY.run(2, PART2_INPUT, decode, part_2);
 
         assert_eq!(result, 0);
     }

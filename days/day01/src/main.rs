@@ -119,7 +119,7 @@ mod tests {
     const PART1_INPUT: &str = include_str!("../../../inputs/test/day01/part1.txt");
 
     #[test]
-    fn day01_part_1() {
+    fn test_part_1() {
         let instructions = Instruction::from_input(PART1_INPUT);
         let result = part_1(instructions);
 
@@ -127,7 +127,7 @@ mod tests {
     }
 
     #[test]
-    fn day01_part_2() {
+    fn test_part_2() {
         let instructions = Instruction::from_input(PART1_INPUT);
         let result = part_2(instructions);
 
