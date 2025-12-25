@@ -7,6 +7,3 @@ version.workspace = true
 [workspace]
 members = ["days/*"]
 package.version = "0.1.0"
-
-[workspace.dependencies]
-serde = { version = "1.0.228", features = ["derive"] }

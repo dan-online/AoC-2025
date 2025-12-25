@@ -3,9 +3,9 @@ use aoc2025::AdventOfCode;
 const DAY: AdventOfCode = AdventOfCode::new(1, 2025);
 
 struct Dial {
-    position: u32,
-    count_land_zeroes: u32,
-    count_passed_zeroes: u32,
+    position: usize,
+    count_land_zeroes: usize,
+    count_passed_zeroes: usize,
 }
 
 impl Default for Dial {
@@ -68,7 +68,7 @@ impl Dial {
 
 struct Instruction {
     direction: Direction,
-    degrees: u32,
+    degrees: usize,
 }
 
 impl std::str::FromStr for Direction {
@@ -92,7 +92,7 @@ impl std::str::FromStr for Instruction {
 
         let (dir, rest) = s.split_at(1);
         let direction = dir.parse::<Direction>()?;
-        let degrees = rest.trim().parse::<u32>().map_err(|e| e.to_string())?;
+        let degrees = rest.trim().parse::<usize>().map_err(|e| e.to_string())?;
 
         Ok(Self { direction, degrees })
     }
@@ -135,14 +135,14 @@ mod tests {
     }
 }
 
-fn part_1(instructions: Vec<Instruction>) -> u32 {
+fn part_1(instructions: Vec<Instruction>) -> usize {
     let mut dial = Dial::default();
 
     dial.apply_instructions(&instructions);
     dial.count_land_zeroes
 }
 
-fn part_2(instructions: Vec<Instruction>) -> u32 {
+fn part_2(instructions: Vec<Instruction>) -> usize {
     let mut dial = Dial::default();
     dial.apply_instructions(&instructions);
     dial.count_passed_zeroes

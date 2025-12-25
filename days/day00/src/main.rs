@@ -2,11 +2,11 @@ use aoc2025::AdventOfCode;
 
 const DAY: AdventOfCode = AdventOfCode::new(0, 2025);
 
-fn part_1(_input: &str) -> u32 {
+fn part_1(_input: &str) -> usize {
     0
 }
 
-fn part_2(_input: &str) -> u32 {
+fn part_2(_input: &str) -> usize {
     0
 }
 

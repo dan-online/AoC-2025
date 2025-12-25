@@ -27,7 +27,7 @@ struct Floor {
 }
 
 impl Floor {
-    fn count_accessible_papers(&self) -> u32 {
+    fn count_accessible_papers(&self) -> usize {
         let mut count = 0;
 
         for tile in self.map.get(&Tile::Paper).unwrap_or(&HashSet::new()) {
@@ -43,7 +43,7 @@ impl Floor {
         count
     }
 
-    fn count_max_removable(&self) -> u32 {
+    fn count_max_removable(&self) -> usize {
         let mut paper_weights: HashMap<(usize, usize), usize> = HashMap::new();
 
         let papers = self
@@ -98,7 +98,7 @@ impl Floor {
             }
         }
 
-        removed.len() as u32
+        removed.len()
     }
 
     fn from(grid: Vec<Vec<Tile>>) -> Self {
@@ -163,11 +163,11 @@ impl Floor {
     }
 }
 
-fn part_1(floor: Floor) -> u32 {
+fn part_1(floor: Floor) -> usize {
     floor.count_accessible_papers()
 }
 
-fn part_2(floor: Floor) -> u32 {
+fn part_2(floor: Floor) -> usize {
     floor.count_max_removable()
 }
 

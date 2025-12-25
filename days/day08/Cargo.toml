@@ -1,0 +1,8 @@
+[package]
+name = "day08"
+edition = "2024"
+
+version.workspace = true
+
+[dependencies]
+aoc2025 = { version = "0.1.0", path = "../.." }
