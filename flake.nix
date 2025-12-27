@@ -1,0 +1,64 @@
+{
+  inputs = {
+    rust-overlay.url = "github:oxalica/rust-overlay";
+    rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      rust-overlay,
+      flake-utils,
+      ...
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        overlays = [ (import rust-overlay) ];
+        pkgs = import nixpkgs { inherit system overlays; };
+        rust = pkgs.rust-bin.stable.latest.default.override {
+          extensions = [
+            "rust-src"
+            "rust-analyzer"
+          ];
+          targets = [
+            "x86_64-unknown-linux-gnu"
+            # "x86_64-unknown-linux-musl"
+            # "aarch64-unknown-linux-gnu"
+            # "aarch64-unknown-linux-musl"
+          ];
+        };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          buildInputs = [
+            pkgs.openssl
+            pkgs.pkg-config
+            pkgs.clang
+            pkgs.cmake
+            pkgs.llvmPackages.clang
+            pkgs.llvmPackages.libclang
+            pkgs.llvmPackages.libcxxClang
+            # pkgs.alsa-lib.dev
+            pkgs.cargo-nextest
+            rust
+          ];
+
+          shellHook = ''
+            export CARGO_TARGET_DIR="$HOME/.cargo/target";
+            export RUST_SRC_PATH="$(rustc --print sysroot)/lib/rustlib/src/rust/src";
+            export PATH="$PATH:$HOME/.cargo/bin"
+
+            echo "cargo clippy --all --fix --allow-staged --no-deps -- -W clippy::all -W clippy::nursery -D warnings && cargo fmt" > $HOME/.cargo/bin/nursery
+
+            chmod +x $HOME/.cargo/bin/nursery
+          '';
+
+          LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
+          BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${pkgs.llvmPackages.libclang.lib}/lib/clang/${pkgs.lib.getVersion pkgs.clang}/include";
+        };
+      }
+    );
+}

@@ -1,0 +1,9 @@
+[package]
+name = "day10"
+edition = "2024"
+
+version.workspace = true
+
+[dependencies]
+aoc2025 = { version = "0.1.0", path = "../.." }
+z3 = { version = "0.19.7", features = ["gh-release"] }
