@@ -24,12 +24,6 @@ impl AdventOfCode {
         let result = execute(decoded);
 
         println!(
-            // "Day {:02}, Year {}, Part {} - {} ({:?})",
-            // self.day,
-            // self.year,
-            // part,
-            // result.clone(),
-            // start_execute.elapsed()
             "Day {:02}, Year {}, Part {} - {} (Decode: {:?}, Execute: {:?})",
             self.day,
             self.year,
